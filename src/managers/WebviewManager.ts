@@ -1139,9 +1139,9 @@ export class WebviewManager implements IWebviewManager {
                 }
             }
 
-            let match = line.match(/^(.+?)(→|->)\s*(.+?):(\d+)\|([^\s]+)(.*)$/);
+            let match = line.match(/^(.+?)(→|->)\s*(.+?):(\d+)\|(.+?)( \(\d+ children\))?$/);
             if (match) {
-                const [, prefix, arrow, displayPath, lineNumber, fullPath, suffix] = match;
+                const [, prefix, arrow, displayPath, lineNumber, fullPath, suffix = ''] = match;
                 const navigationPath = fullPath.trim();
                 const label = this.getDisplayLabel(displayPath.trim(), navigationPath);
                 const nodeId = `${navigationPath}:${lineNumber}`;

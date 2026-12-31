@@ -90,6 +90,19 @@ describe('WebviewManager', () => {
     });
 
     describe('updateContent', () => {
+        it.each([
+            ['→', 'C:\\Work\\my project\\code.js', ''],
+            ['->', '/work/a (copy)/my  project/code.js', ' (2 children)'],
+        ])('keeps the full navigation path for %s %s', async (arrow, filePath, suffix) => {
+            await webviewManager.updateContent(`Node ${arrow} code.js:42|${filePath}${suffix}`, 'text');
+            await webviewManager.showPreview();
+
+            const html = mockPanel.webview.html;
+            expect(html).toContain(`data-filepath="${filePath}"`);
+            expect(html).toContain(`data-node-id="${filePath}:42"`);
+            expect(html).toContain(`>code.js:42</a>${suffix}`);
+        });
+
         it('should update content and format', async () => {
             await webviewManager.updateContent('test content', 'text');
             
