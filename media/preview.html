@@ -507,10 +507,10 @@
                     }
                 }
                 
-                let match = line.match(/^(.+?)(→|->)\s*(.+?):(\d+)\|([^\s]+)(.*)$/);
+                let match = line.match(/^(.+?)(→|->)\s*(.+?):(\d+)\|(.+?)( \(\d+ children\))?$/);
                 
                 if (match) {
-                    const [, prefix, arrow, displayPath, lineNumber, fullPath, suffix] = match;
+                    const [, prefix, arrow, displayPath, lineNumber, fullPath, suffix = ''] = match;
                     const navigationPath = fullPath.trim();
                     const label = formatDisplayLabel(displayPath.trim(), navigationPath);
                     const clickableLocation = `<a href="#" class="node-link" data-filepath="${escapeHtml(navigationPath)}" data-linenumber="${lineNumber}" title="Navigate to ${escapeHtml(navigationPath)}:${lineNumber}">${escapeHtml(label)}:${lineNumber}</a>`;
